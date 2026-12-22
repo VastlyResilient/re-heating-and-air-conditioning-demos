@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>R&amp;E Heating and Air Conditioning · Terryville, CT · design preview</title>
+<meta name="description" content="Design preview for R&amp;E Heating and Air Conditioning, Terryville, CT.">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Geist";src:url("../fonts/geist.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --black:#000;--white:#fff;--n50:#fafafa;--n200:#e5e5e5;--n400:#a3a3a3;--n600:#525252;--n800:#262626;
+  --orange:#E8701F;--blue:#3A22E0;--btnink:#14110F;
+  --ease:cubic-bezier(.44,0,.56,1);
+  --pad:40px;--hh:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:"Geist",Arial,Helvetica,sans-serif;font-weight:400;color:#000;background:#fff;-webkit-font-smoothing:antialiased;font-feature-settings:'blwf' on,'cv09' on,'cv03' on,'cv04' on,'cv11' on;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+picture{display:block}
+ul{list-style:none}
+blockquote{quotes:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.label{font-size:14px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;color:var(--n600);text-wrap:balance}
+.h2{font-size:72px;line-height:1.12;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.h3{font-size:48px;line-height:1.2;letter-spacing:-.02em;font-weight:400}
+.body{font-size:24px;line-height:1.25;letter-spacing:-.02em;color:var(--n600);text-wrap:pretty}
+.w{display:inline-block}
+.nb{white-space:nowrap}
+/* entrance start state: only set by script, only for things not yet seen; the animation itself runs with fill:backwards so a dropped animation leaves the words visible */
+.js .pre.fx-w .w,.js .pre.fx-c .w,.js .pre.fade{opacity:.001}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;font-size:15px;line-height:1;letter-spacing:.005em;white-space:nowrap;flex:none}
+.btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.call{background:var(--orange);color:var(--btnink)}
+.btn.book{color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.btn.book:before{content:"";position:absolute;inset:0;background:var(--blue);opacity:0;transition:opacity .3s var(--ease)}
+.btn span{position:relative}
+@media (hover:hover){.btn.book:hover{color:#fff}.btn.book:hover:before{opacity:1}.btn.call:hover{opacity:.9}}
+
+/* ---------- NAV: frosted light bar, always there ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--hh);padding:0 var(--pad);z-index:100;display:grid;grid:auto-flow / 1fr auto 1fr;align-items:center;column-gap:24px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-bottom:1px solid rgba(0,0,0,.06);color:#000}
+.nav .links{display:flex;gap:36px}
+.nav a.l{font-size:14px;line-height:22.4px;letter-spacing:.016em;text-transform:uppercase;padding:11px 0;transition:opacity .3s var(--ease)}
+@media (hover:hover){.nav a.l:hover{opacity:.6}}
+.logo{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.02em;line-height:1;height:44px}
+.logo img{width:84px;height:28px;object-fit:contain}
+.nav .acts{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.nav .btn{height:44px;padding:0 18px;font-size:14px}
+.nav .btn .short{display:none}
+.burger{display:none;width:44px;height:44px;position:relative;margin-right:-10px}
+.burger:before,.burger:after{content:"";position:absolute;left:11px;right:11px;height:2px;background:currentColor;top:18px;transition:transform .4s var(--ease)}
+.burger:after{top:25px}
+.open .burger:before{transform:translateY(3.5px) rotate(45deg)}
+.open .burger:after{transform:translateY(-3.5px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:99;background:#fff;padding:calc(var(--hh) + 40px) var(--pad) 40px;display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.open .sheet{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s}
+.sheet a{font-size:28px;line-height:56px;letter-spacing:-.01em;text-transform:uppercase}
+.sheet p{margin-top:auto}
+
+/* ---------- viewfinder cursor (mouse only) ---------- */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  .cursor{display:block;position:fixed;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:120;mix-blend-mode:difference;transform:translate(-100px,-100px)}
+  .cursor b{position:absolute;width:8px;height:8px;border:0 solid #fff;transition:opacity .3s var(--ease)}
+  .cursor b:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}
+  .cursor b:nth-child(2){left:0;bottom:0;border-width:0 0 2px 2px}
+  .cursor b:nth-child(3){right:0;top:0;border-width:2px 2px 0 0}
+  .cursor b:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+  .cursor.hide b{opacity:0}
+}
+
+/* ---------- corner-bracket frame: marks a real job photo ---------- */
+.fr{position:absolute;inset:0;pointer-events:none}
+.fr i{position:absolute;width:14px;height:14px;border:0 solid currentColor}
+.fr i:nth-child(1){left:-8px;top:-8px;border-width:2px 0 0 2px}
+.fr i:nth-child(2){left:-8px;bottom:-8px;border-width:0 0 2px 2px}
+.fr i:nth-child(3){right:-8px;top:-8px;border-width:2px 2px 0 0}
+.fr i:nth-child(4){right:-8px;bottom:-8px;border-width:0 2px 2px 0}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--hh) + 24px) var(--pad) 28px;color:#000}
+.hero .bg{position:absolute;inset:0;z-index:0}
+.hero .bg picture,.hero .bg img{width:100%;height:100%}
+.hero .bg img{object-position:50% 100%}
+.hero .inner{position:relative;z-index:1;display:grid;grid:auto-flow / minmax(0,1fr) auto;column-gap:40px}
+.hero .cap,.hero .row{display:contents}
+.hero .eyebrow{grid-column:1;grid-row:3;color:#000;align-self:end;padding-bottom:9px}
+.hero h1{grid-column:1/-1;grid-row:1;justify-self:end;text-align:right;font-weight:400;font-size:32px;line-height:1.14;letter-spacing:-.02em;max-width:15em;text-wrap:balance;margin-bottom:6px}
+.fit{font-weight:400;letter-spacing:-.04em;line-height:.98;white-space:nowrap;font-size:calc((100vw - 2 * var(--pad)) / 7.5);margin-left:-.02em}
+.hero .fit{grid-column:1/-1;grid-row:2;padding-bottom:.08em}
+.hero .svc{grid-column:1;grid-row:4;display:flex;flex-wrap:wrap;gap:6px 32px;font-size:14px;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;color:#1c1917;padding-bottom:6px}
+.hero .svc i{font-style:normal;color:var(--blue);margin-right:.5em}
+.hero .act{grid-column:2;grid-row:3/5;align-self:end;display:flex;align-items:center;gap:20px}
+.hero .proof{text-align:right}
+.hero .rating{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.hero .rating b{font-weight:400;color:var(--orange);font-family:Arial,sans-serif;margin:0 .1em}
+.hero .emg{font-size:14px;line-height:1.3;letter-spacing:.008em;color:#3f3a36;margin-top:2px}
+.hero .pair{display:flex;gap:8px}
+
+/* ---------- ABOUT (why R&E) ---------- */
+.about{padding:120px var(--pad);background:#fff;position:relative;z-index:2}
+.about .grid{display:grid;grid:auto-flow / repeat(3,minmax(0,1fr));gap:64px 16px;max-width:1600px;margin:0 auto}
+.about .top{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px}
+.about .top h2{max-width:800px}
+.sq{width:24px;height:24px;background:var(--orange);position:relative;margin-top:14px;flex:none;display:block}
+.sq:after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.about .im1{grid-column:1;align-self:start}
+.about .im1 .ph{position:relative;aspect-ratio:443/369}
+.about .im2{grid-column:2/4;aspect-ratio:901/730}
+.capt{font-size:14px;line-height:1.6;letter-spacing:.008em;color:var(--n600);margin-top:18px}
+.capt:before{content:"/";margin-right:8px;color:var(--blue)}
+.about .proofs{grid-column:1;display:flex;flex-direction:column;align-self:start}
+.about .proofs li{font-size:16px;line-height:1.4;letter-spacing:.008em;padding:14px 0;border-top:1px solid var(--n200);display:flex;gap:10px}
+.about .proofs li:last-child{border-bottom:1px solid var(--n200)}
+.about .proofs li:before{content:"/";color:var(--blue)}
+.about p.body{grid-column:2/4}
+.about .who{grid-column:1;grid-row:4;padding-top:6px}
+.about .q{grid-column:2/4;grid-row:4;font-size:24px;line-height:1.3;letter-spacing:-.02em;color:#000;text-wrap:pretty}
+
+/* ---------- SERVICES: window-masked sticky cards ---------- */
+.panel{position:relative;height:100svh;min-height:560px;overflow:clip;clip-path:inset(0);color:#fff;background:#2a211b}
+.panel .pbg{position:absolute;inset:0}
+.panel .pbg img{width:100%;height:100%}
+.panel .wrap{position:relative;top:0;margin:0 auto;max-width:1600px;padding:0 var(--pad)}
+.panel.start .wrap{height:200svh;min-height:1120px}
+.panel.centre .wrap{height:300svh;min-height:1680px;top:-100svh}
+.panel.end .wrap{height:200svh;min-height:1120px;top:-100svh}
+.panel .content{position:sticky;top:0;height:100svh;min-height:560px;display:grid;grid:64px minmax(0,1fr) auto minmax(0,1fr) 96px / minmax(0,1fr);padding:calc(var(--hh) + 28px) 0 40px}
+@media (max-height:559px){.panel.centre .wrap,.panel.end .wrap{top:-560px}}
+.panel .row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.panel .lab,.panel .num,.panel .sl{font-size:20px;line-height:28px;letter-spacing:-.02em;opacity:.86;text-transform:uppercase;white-space:nowrap}
+.panel .lead{font-size:20px;line-height:28px;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.panel .bot{align-items:flex-start}
+.panel .sl{padding-top:18px}
+.panel .ttl{text-align:right}
+.panel .ttl h3{font-size:48px;line-height:1.2;letter-spacing:-.02em;font-weight:400}
+.panel .ttl p{font-size:16px;line-height:1.5;letter-spacing:.008em;opacity:.92;max-width:26em;margin-left:auto;text-wrap:balance}
+.panel .scard{--ch:min(343px,38svh);grid-row:3;justify-self:center;position:relative;height:var(--ch);width:calc(var(--ch) * 281 / 343)}
+.panel .scard .ph{position:absolute;inset:0;overflow:hidden}
+.panel .scard figcaption{position:absolute;left:0;right:0;top:calc(100% + 16px);font-size:14px;line-height:1.45;letter-spacing:.008em;text-align:center;opacity:.92;text-wrap:balance}
+.panel .row.bot{grid-row:5}
+
+/* ---------- WORK (real photos) ---------- */
+.portfolio{padding:80px var(--pad);background:#fff}
+.portfolio .cont{display:flex;flex-direction:column;gap:120px;max-width:1600px;margin:0 auto}
+.pf-sticky{position:sticky;top:0;height:100svh;min-height:400px;display:flex;flex-direction:column;justify-content:center;gap:clamp(80px,20svh,200px);z-index:1;padding-top:var(--hh)}
+.pf-sticky .r{display:flex;justify-content:space-between;align-items:center}
+.pf-sticky h2{text-align:center;max-width:14em;margin:0 auto}
+.cards{position:relative;z-index:2;display:flex;flex-direction:column;gap:120px}
+.crow{display:grid;grid:auto-flow / repeat(4,minmax(0,1fr));gap:24px 16px;align-items:start}
+.card{display:flex;flex-direction:column;gap:18px}
+.card.big{grid-column:span 2}
+.card .iw{position:relative}
+.card .iw .clip{position:absolute;inset:0;overflow:hidden}
+.card.big .iw{aspect-ratio:672/449}
+.card.small .iw{aspect-ratio:328/254}
+.card .iw .img{position:absolute;inset:0;transition:transform .6s var(--ease)}
+.card .hv{position:absolute;inset:0;opacity:0;color:#fff;transition:opacity .6s var(--ease)}
+.card .hv i{position:absolute;width:14px;height:14px;border:0 solid #fff;transition:transform .6s var(--ease)}
+.card .hv i:nth-child(1){left:-8px;top:-8px;border-width:2px 0 0 2px}
+.card .hv i:nth-child(2){left:-8px;bottom:-8px;border-width:0 0 2px 2px}
+.card .hv i:nth-child(3){right:-8px;top:-8px;border-width:2px 2px 0 0}
+.card .hv i:nth-child(4){right:-8px;bottom:-8px;border-width:0 2px 2px 0}
+.card .fr{transition:opacity .6s var(--ease)}
+@media (hover:hover){
+  .card:hover .img{transform:scale(1.16)}
+  .card:hover .hv{opacity:1}
+  .card:hover .fr{opacity:0}
+  .card:hover .hv i:nth-child(1){transform:translate(40px,40px)}
+  .card:hover .hv i:nth-child(2){transform:translate(40px,-40px)}
+  .card:hover .hv i:nth-child(3){transform:translate(-40px,40px)}
+  .card:hover .hv i:nth-child(4){transform:translate(-40px,-40px)}
+}
+.card .meta{display:grid;grid:auto-flow / minmax(0,1fr) auto;gap:6px 16px;align-items:baseline}
+.card .meta b{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.card .meta span{font-size:14px;line-height:1.6;letter-spacing:.008em;color:var(--n600);white-space:nowrap}
+.card .meta span:before{content:"/";margin-right:8px;color:var(--blue)}
+.card .meta p{grid-column:1/-1;font-size:16px;line-height:1.5;letter-spacing:.008em;color:var(--n600);max-width:34em;text-wrap:pretty}
+
+/* ---------- PROCESS (what happens when you call) ---------- */
+.process{position:relative;background:#bcc8d7;padding:120px var(--pad) 220px;overflow:hidden}
+.process .sky{position:absolute;inset:0}
+.process .sky img{width:100%;height:100%;object-position:50% 100%}
+.process .in{position:relative;max-width:1600px;margin:0 auto}
+.process .label{color:#33373d}
+.process .head{display:flex;justify-content:space-between;gap:24px;margin-bottom:64px}
+.process .head .label{margin-bottom:16px}
+.process .head h2{max-width:12.5em}
+.steps{display:grid;grid:auto-flow / repeat(4,262px);justify-content:space-between}
+.steps > div:nth-child(2){padding-top:48px}.steps > div:nth-child(3){padding-top:144px}.steps > div:nth-child(4){padding-top:192px}
+.steps h3{font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:400;margin:40px 0 14px;text-wrap:balance}
+.steps blockquote{font-size:16px;line-height:1.6;letter-spacing:.008em;color:#2b2f35;text-wrap:balance}
+.steps .who{font-size:12px;margin-top:12px}
+
+/* ---------- REVIEWS ---------- */
+.says{padding:120px var(--pad);background:#fff}
+.says .in{max-width:1600px;margin:0 auto}
+.says .head{margin-bottom:64px}
+.says .head .label{margin-bottom:16px}
+.says .head h2{max-width:13em}
+.show{display:grid;grid:auto-flow / minmax(0,1fr) minmax(0,2fr);gap:16px;background:var(--n50);padding:22px}
+.show .pic{aspect-ratio:1/1.04;position:relative}
+.rp{position:absolute;inset:0;opacity:0}
+.rp.on{opacity:1;z-index:1}
+.rp .clip{position:absolute;inset:0;overflow:hidden}
+.rp img.zm{transform:scale(1.45);transform-origin:92% 78%}
+.stage{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:10px 10px 0 32px;touch-action:pan-y}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;display:flex;flex-direction:column;gap:28px}
+.slide.on{opacity:1;visibility:visible}
+.slide > .label:before{content:"/";margin-right:8px;color:var(--blue)}
+.slide blockquote{font-size:32px;line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
+.slide figcaption{display:flex;flex-direction:column;gap:6px}
+.slide figcaption b{font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.ctl{display:flex;justify-content:space-between;align-items:center}
+.ctl .count{font-size:14px;letter-spacing:.04em;color:var(--n600)}
+.ctl .arrows{display:flex;gap:8px}
+.ctl button{width:48px;height:48px;background:#000;color:#fff;display:grid;place-items:center}
+.ctl button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.says .after{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:40px}
+.ulink{display:inline-flex;gap:6px;align-items:center;font-size:14px;letter-spacing:.04em;text-transform:uppercase;position:relative;padding:14px 0 12px;color:var(--blue)}
+.ulink:before{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--n200)}
+.ulink:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+@media (hover:hover){.ulink:hover:after{transform:scaleX(1)}}
+.ulink svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- COST (one calm block) ---------- */
+.cost{position:relative;min-height:max(800px,55.6vw);padding:max(160px,calc(10.2vw + 12px)) var(--pad) 200px;color:#000;overflow:hidden;background:#b7a996}
+.cost .bg{position:absolute;inset:0}
+.cost .bg img{width:100%;height:100%;object-position:0% 100%}
+.cost .inner{position:relative;max-width:1600px;margin:0 auto}
+.cost .col{max-width:600px}
+.cost .label{color:#1c1917}
+.cost .col > .label{margin-bottom:14px}
+.cost .body{color:#000;font-size:20px;line-height:1.32;letter-spacing:-.01em;margin-top:26px}
+.cost .two{display:grid;grid:auto-flow / repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.cost .two figure{border-top:1px solid rgba(0,0,0,.4);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.cost .two blockquote{font-size:20px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+@media (min-width:1200px){.cost h2{font-size:64px}}
+@media (max-width:999.98px){
+  .cost{min-height:0;padding:70vw var(--pad) 48px}
+  .cost .bg img{object-position:50% 0%}
+  .cost .col{max-width:none}
+}
+@media (max-width:599.98px){
+  .cost{padding:101vw var(--pad) 36px}
+  .cost .body{font-size:18px;margin-top:20px}
+  .cost .two{grid:auto-flow / minmax(0,1fr);gap:18px;margin-top:26px}
+}
+
+/* ---------- CLOSING ACTION ---------- */
+.cta{position:relative;height:720px;display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad);color:#000;overflow:hidden}
+.cta .bg{position:absolute;inset:0}
+.cta .bg img{width:100%;height:100%;object-position:50% 72%}
+.cta .inner{position:relative;display:flex;flex-direction:column;gap:44px;max-width:1600px;width:100%;margin:0 auto}
+.cta h2{font-weight:400;font-size:clamp(64px,7.4vw,112px);line-height:1.02;letter-spacing:-.03em}
+.cta .pair{display:flex;gap:8px}
+@media (min-width:810px){.cta .bg img{transform:scaleX(-1)}.cta .inner{align-items:flex-end;text-align:right}}
+
+/* ---------- WHERE WE WORK + QUESTIONS ---------- */
+.where{padding:120px var(--pad) 140px;background:#fff}
+.where .grid{display:grid;grid:auto-flow / repeat(3,minmax(0,1fr));gap:64px 16px;max-width:1600px;margin:0 auto}
+.where .top{grid-column:1/-1}
+.where .top .label{margin-bottom:16px}
+.where .top h2{max-width:none;text-wrap:wrap}
+.where .side{grid-column:1;display:flex;flex-direction:column;gap:20px;align-self:start}
+.where .side .body{color:#000;max-width:13em;text-wrap:balance}
+.where .ql{margin-top:56px}
+.faq{grid-column:2/4;border-bottom:1px solid var(--n200)}
+.faq .it{border-top:1px solid var(--n200)}
+.faq h3{font-weight:400;font-size:inherit}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;text-align:left;font-size:24px;line-height:1.25;letter-spacing:-.02em;padding:22px 0;min-height:64px}
+.faq button span{text-wrap:balance}
+.faq button svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;transition:transform .4s var(--ease)}
+.faq button[aria-expanded="true"] svg{transform:rotate(45deg)}
+.faq .a{font-size:16px;line-height:1.6;letter-spacing:.008em;color:var(--n600);max-width:38em;padding:0 48px 26px 0;text-wrap:balance}
+
+/* ---------- FOOTER ---------- */
+.foot{background:#000;color:#fff;padding:80px var(--pad) 40px}
+.foot .in{max-width:1600px;margin:0 auto}
+.foot .cols{display:flex;justify-content:space-between;gap:40px;font-size:14px;line-height:1.6;letter-spacing:.016em;color:var(--n400)}
+.foot .who{display:flex;flex-direction:column;gap:14px;color:#fff}
+.foot .who .nm{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.01em}
+.foot .who .nm .sq{margin:0;width:20px;height:20px}
+.foot .who .nm .sq:after{inset:6px;background:#000}
+.foot .who a{font-size:32px;line-height:1.2;letter-spacing:-.02em;padding:4px 0}
+.foot .fc{display:flex;gap:72px}
+.foot .fc p{white-space:nowrap}
+.foot .fc p:first-child{margin-bottom:14px}
+.foot .fc p + p,.foot .fc a{color:#fff;display:block}
+.foot .fc a{padding:5px 0}
+.foot .rule{height:1px;background:var(--n800);margin:56px 0 28px}
+.foot .fit{margin-bottom:28px}
+.foot .fine{flex-wrap:wrap;gap:8px 40px}
+
+/* ---------- TABLET ---------- */
+@media (max-width:1199.98px){
+  .h2{font-size:56px}
+  .steps{grid:auto-flow / repeat(2,minmax(0,1fr));gap:56px 40px}
+  .steps > div{padding-top:0!important}
+  .steps > div:nth-child(even){margin-top:48px}
+  .steps h3{margin-top:24px}
+  .process{padding-bottom:200px}
+  .slide blockquote{font-size:26px}
+  .cta{height:560px}
+  .cta .bg img{object-position:100% 80%}
+  .foot .fc{gap:40px}
+  .card.small .meta{grid:auto-flow / minmax(0,1fr)}
+  .card.small .meta b{font-size:20px}
+}
+@media (max-width:1099.98px){
+  .nav{grid:auto-flow / auto 1fr}
+  .nav .links{display:none}
+  .logo{grid-column:1}
+  .burger{display:block}
+  .nav .btn .full{display:none}.nav .btn .short{display:inline}
+  .nav .btn{padding:0 16px}
+}
+@media (min-width:1100px){.sheet{display:none}}
+@media (max-width:899.98px){.foot .cols:not(.fine){flex-direction:column;gap:36px}}
+/* hero stacks on its own floor on upright screens */
+@media (max-width:1023.98px) and (orientation:portrait){
+  .hero{height:auto;min-height:100svh}
+  .hero .inner{display:flex;flex-direction:column}
+  .hero .eyebrow{order:1;text-align:right;padding-bottom:8px}
+  .hero h1{order:2;align-self:flex-end;margin-bottom:4px}
+  .hero .fit{order:3}.hero .svc{order:4;padding:10px 0 22px}.hero .act{order:5;flex-direction:column;align-items:stretch;gap:14px}
+  .hero .proof{text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+  .hero .emg{margin:0}
+  .hero .pair .btn{flex:1 1 0;height:52px}
+  .hero .pair .btn.call{flex:1.5 1 0}
+}
+
+/* ---------- PHONE ---------- */
+@media (max-width:809.98px){
+  :root{--pad:16px;--hh:60px}
+  .label{font-size:12px}
+  .h2{font-size:32px;line-height:1.16}
+  .h3{font-size:28px}
+  .body{font-size:20px}
+  .logo span{display:none}
+  .logo img{width:78px;height:26px}
+  .nav{column-gap:12px}
+  .hero{padding:calc(var(--hh) + 16px) 16px 20px}
+  .hero h1{font-size:21px;line-height:1.16}
+  .hero .eyebrow{padding-bottom:6px}
+  .hero .svc{font-size:12px;gap:6px 14px}
+  .hero .rating{font-size:16px}
+  .hero .emg{font-size:13px}
+  .hero .pair .btn{padding:0 10px;font-size:15px}
+  .about{padding:56px 16px 64px}
+  .about .grid{grid:auto-flow / minmax(0,1fr) minmax(0,2fr);gap:28px 16px}
+  .about .im2{grid-column:2}
+  .about .proofs,.about p.body,.about .q,.about .who{grid-column:1/-1}
+  .about .q{font-size:20px}
+  .about .q,.about .who{grid-row:auto}
+  .about .who{padding-top:0;margin-top:-12px}
+  .capt{font-size:12px;margin-top:14px}
+  .sq{margin-top:8px}
+  .panel .wrap{padding:0 24px}
+  .panel .content{grid:80px minmax(0,1fr) auto minmax(0,1fr) 92px / minmax(0,1fr);padding:calc(var(--hh) + 22px) 0 24px}
+  .panel .lab,.panel .num,.panel .sl{font-size:16px;line-height:24px}
+  .panel .lead{font-size:18px;line-height:24px;max-width:11.5em;margin-top:4px}
+  .panel .ttl h3{font-size:28px}
+  .panel .ttl p{font-size:15px;line-height:1.4;max-width:17.5em}
+  .panel .sl{padding-top:8px}
+  .panel .scard figcaption{font-size:13px;top:calc(100% + 14px)}
+  .portfolio{padding:40px 16px 72px}
+  .portfolio .cont{gap:56px}
+  .pf-sticky{height:auto;min-height:0;top:calc(var(--hh) + 24px);gap:72px;padding:0}
+  .crow{grid:auto-flow / minmax(0,1fr)}
+  .crow .sp{display:none}
+  .card.big,.card.small{grid-column:auto}
+  .card.big .iw,.card.small .iw{aspect-ratio:358/240}
+  .cards,.crow{gap:56px}
+  .card.small .meta{grid:auto-flow / minmax(0,1fr) auto}
+  .card .meta b{font-size:20px}.card .meta span{font-size:12px}
+  .card .meta p{font-size:15px}
+  .process{padding:64px 16px 170px}
+  .process .head{margin-bottom:40px}
+  .steps{grid:auto-flow / minmax(0,1fr);gap:36px}
+  .steps > div:nth-child(even){margin-top:0}
+  .steps > div:nth-child(2){margin-left:8%}.steps > div:nth-child(3){margin-left:16%}.steps > div:nth-child(4){margin-left:24%}
+  .steps h3{font-size:26px;margin:12px 0 10px}
+  .says{padding:64px 16px}
+  .says .head{margin-bottom:32px}
+  .show{grid:auto-flow / minmax(0,1fr);padding:12px;gap:0}
+  .show .pic{aspect-ratio:16/10}
+  .rp img.zm{transform:scale(2.2);transform-origin:100% 82%}
+  .stage{padding:24px 8px 8px;gap:24px}
+  .slide{gap:18px}
+  .slide blockquote{font-size:20px;line-height:1.28}
+  .slide figcaption b{font-size:20px}
+  .ctl button{width:48px;height:48px}
+  .says .after{margin-top:24px}
+  .cta{height:auto;min-height:min(640px,100svh);justify-content:flex-end;padding:64px 16px 28px}
+  .cta .bg img{object-position:50% 100%}
+  .cta .inner{gap:22px}
+  .cta h2{font-size:34px;letter-spacing:-.025em;white-space:nowrap}
+  .cta h2 br{display:none}
+  .cta .pair .btn{flex:1 1 0;height:52px;padding:0 10px}
+  .cta .pair .btn.call{flex:1.5 1 0}
+  .where{padding:64px 16px}
+  .where .grid{grid:auto-flow / minmax(0,1fr);gap:28px}
+  .where .side,.faq{grid-column:1}
+  .where .ql{margin-top:36px}
+  .where .side .body{max-width:none}
+  .faq button{font-size:20px;padding:18px 0}
+  .faq .a{padding-right:0}
+  .foot{padding:56px 16px 28px}
+  .foot .cols{flex-direction:column;gap:36px}
+  .foot .fc{gap:28px 32px;flex-wrap:wrap}
+  .foot .who a{font-size:28px}
+  .foot .rule{margin:40px 0 20px}
+  .foot .fit{margin-bottom:18px}
+  .foot .fine{font-size:12px}
+}
+@media (max-width:359.98px){
+  .nav .btn{padding:0 12px}
+  .hero .pair .btn{font-size:14px;padding:0 6px}
+  .cta h2{font-size:30px}
+}
+/* native scroll-linked hero drift (0.2x), no script on the scroll path */
+@supports (animation-timeline:scroll()){
+  .hero .bg{animation:heroDrift linear both;animation-timeline:scroll(root block);animation-range:0px 100svh}
+  @keyframes heroDrift{from{transform:translateY(0)}to{transform:translateY(20svh)}}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="cursor" id="cursor" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+
+<header class="nav" id="nav">
+  <nav class="links" aria-label="Sections">
+    <a class="l" href="#services">Services</a><a class="l" href="#work">Our work</a><a class="l" href="#reviews">Reviews</a><a class="l" href="#questions">Questions</a>
+  </nav>
+  <a class="logo" href="#top" aria-label="R&amp;E Heating and Air Conditioning, top of page"><img src="img/logo.png" alt="R&amp;E" width="84" height="28"><span>Heating &amp; Air</span></a>
+  <div class="acts">
+    <a class="btn call" href="tel:+18609709050" aria-label="Call (860) 970-9050"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="full">Call (860) 970-9050</span><span class="short">Call</span></a>
+    <a class="btn book" href="book/"><span class="full">Book a visit</span><span class="short">Book</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How a visit goes</a><a href="#reviews">Reviews</a><a href="#questions">Questions</a>
+  <p class="label">Terryville, CT</p>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <div class="bg" id="heroBg"><picture>
+    <source media="(max-width:599.98px) and (orientation:portrait)" srcset="img/hero-phone.webp" width="780" height="1760">
+    <source media="(max-width:1023.98px) and (orientation:portrait)" srcset="img/hero-tablet.webp" width="1230" height="1815">
+    <img src="img/hero-wide.webp" width="1600" height="1000" alt="A stone basement on a winter morning: an oil boiler with copper piping beside a white water heater, sun coming through a small window." fetchpriority="high">
+  </picture></div>
+  <div class="inner">
+    <div class="cap">
+      <p class="label eyebrow fx-w" data-mount>Heating &amp; air conditioning · Terryville, CT</p>
+      <h1 class="fx-w" data-mount>When the heat quits in Terryville, call R&amp;E.</h1>
+    </div>
+    <p class="fit fade" data-mount id="fit"><span>R&amp;E Heating &amp; Air</span></p>
+    <div class="row">
+      <p class="svc fx-w" data-mount><span><i>/</i>Boilers</span> <span><i>/</i>Furnaces</span> <span><i>/</i>Oil&nbsp;burners</span> <span><i>/</i>Water&nbsp;heaters</span> <span><i>/</i>Central&nbsp;air</span></p>
+      <div class="act">
+        <div class="proof">
+          <p class="rating">4.8 <b>★</b> from 262 Google reviews</p>
+          <p class="emg">24-hour emergency service</p>
+        </div>
+        <div class="pair">
+          <a class="btn call" href="tel:+18609709050"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call (860) 970-9050</span></a>
+          <a class="btn book" href="book/"><span>Book a visit</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="why">
+  <div class="grid">
+    <div class="top"><h2 class="h2 fx-w">Why your neighbors<br> call R&amp;E</h2><span class="sq" aria-hidden="true"></span></div>
+    <figure class="im1 fade">
+      <div class="ph"><img src="../img/job-condenser-winter.webp" width="1056" height="792" alt="A central-air condenser on its pad beside a house, a patch of snow still on the ground." loading="lazy"><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <figcaption class="capt">Central air set in place before the snow had melted.</figcaption>
+    </figure>
+    <div class="im2 fade"><img src="../img/scene-warm-room.webp" width="1600" height="900" alt="A warm sitting room at dusk: a lamp lit, a leather chair with a blanket, a radiator under a snowy window." loading="lazy"></div>
+    <ul class="proofs fade">
+      <li>247 five-star Google reviews</li>
+      <li>BBB rating: A+</li>
+      <li><span>Connecticut license <span class="nb">S1 0405528</span></span></li>
+    </ul>
+    <p class="body fx-c">When the house goes cold you want three things: someone who answers, someone who shows up, and a straight answer about what it costs to fix. Read what people nearby wrote after R&amp;E left.</p>
+    <blockquote class="q fade">“Our 30+ year old furnace died and we were without heat and as a family of six in 10 degree weather, it was an emergency. From the quote to the installation process and the follow up text the day after install to make sure everything was perfect, I was very impressed with their service.”</blockquote>
+    <p class="who label fade">Samantha Artruc · Google, 2026</p>
+  </div>
+</section>
+
+<div class="services" id="services">
+  <section class="panel start" aria-labelledby="svcH">
+    <picture class="pbg"><source media="(orientation:portrait)" srcset="img/svc-1-tall.webp"><img src="img/svc-1-wide.webp" width="1280" height="800" alt=""></picture>
+    <div class="wrap"><div class="content">
+      <div class="row"><div><p class="lab">What we fix and fit</p><h2 class="lead" id="svcH">Heat, hot water and cool air. One crew.</h2></div><p class="num">/ 01</p></div>
+      <figure class="scard"><div class="ph"><img src="../img/job-oil-boiler-copper.webp" width="1056" height="792" style="object-position:42% 50%" alt="A tan oil boiler and its burner with new copper piping on a concrete floor."></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><figcaption>A new oil boiler and burner with fresh copper piping.</figcaption></figure>
+      <div class="row bot"><p class="sl" aria-hidden="true">/</p><div class="ttl"><h3>Boilers and furnaces</h3><p>Gas and oil. Repair, yearly service and full replacement.</p></div></div>
+    </div></div>
+  </section>
+  <section class="panel centre">
+    <picture class="pbg"><source media="(orientation:portrait)" srcset="img/svc-2-tall.webp"><img src="img/svc-2-wide.webp" width="1280" height="800" alt=""></picture>
+    <div class="wrap"><div class="content">
+      <div class="row" aria-hidden="true"><div><p class="lab">What we fix and fit</p><p class="lead">Heat, hot water and cool air. One crew.</p></div><p class="num">/ 02</p></div>
+      <figure class="scard"><div class="ph"><img src="../img/job-trane-xl16i.webp" width="1056" height="792" style="object-position:50% 50%" alt="A new outdoor central-air condenser seen close, against white siding."></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><figcaption>A new central-air condenser on its pad.</figcaption></figure>
+      <div class="row bot"><p class="sl" aria-hidden="true">//</p><div class="ttl"><h3>Air conditioning</h3><p>Central air repaired, tuned up each spring, replaced when it's time.</p></div></div>
+    </div></div>
+  </section>
+  <section class="panel centre">
+    <picture class="pbg"><source media="(orientation:portrait)" srcset="img/svc-3-tall.webp"><img src="img/svc-3-wide.webp" width="1280" height="800" alt=""></picture>
+    <div class="wrap"><div class="content">
+      <div class="row" aria-hidden="true"><div><p class="lab">What we fix and fit</p><p class="lead">Heat, hot water and cool air. One crew.</p></div><p class="num">/ 03</p></div>
+      <figure class="scard"><div class="ph"><img src="../img/job-furnace-water-heater.webp" width="696" height="696" style="object-position:38% 50%" alt="A basement with a tall furnace and a water heater side by side under insulated ducts."></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><figcaption>A furnace and water heater installed side by side.</figcaption></figure>
+      <div class="row bot"><p class="sl" aria-hidden="true">///</p><div class="ttl"><h3>Water heaters</h3><p>Electric, gas and oil. Out with the old one, in with the new.</p></div></div>
+    </div></div>
+  </section>
+  <section class="panel end">
+    <picture class="pbg"><source media="(orientation:portrait)" srcset="img/svc-4-tall.webp"><img src="img/svc-4-wide.webp" width="1280" height="800" alt=""></picture>
+    <div class="wrap"><div class="content">
+      <div class="row" aria-hidden="true"><div><p class="lab">What we fix and fit</p><p class="lead">Heat, hot water and cool air. One crew.</p></div><p class="num">/ 04</p></div>
+      <figure class="scard"><div class="ph"><img src="../img/job-oil-boiler-blue.webp" width="1056" height="792" style="object-position:62% 50%" alt="A blue oil boiler with its burner, gray piping and a gauge."></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><figcaption>An oil boiler and its burner after service.</figcaption></figure>
+      <div class="row bot"><p class="sl" aria-hidden="true">////</p><div class="ttl"><h3>Oil burners and tanks</h3><p>Burner service and oil tank replacement, indoors or out.</p></div></div>
+    </div></div>
+  </section>
+</div>
+
+<section class="portfolio" id="work">
+  <div class="cont">
+    <div class="pf-sticky" id="pfSticky">
+      <div class="r"><span class="label">From real service calls</span><span class="label">/ Real photos</span></div>
+      <h2 class="h2 fx-w">What we find, and what we leave behind.</h2>
+      <div class="r"><span class="label" aria-hidden="true">//</span><span class="label">Five photos</span></div>
+    </div>
+    <div class="cards">
+      <div class="crow" id="row1">
+        <figure class="card big fade"><div class="iw"><div class="clip"><div class="img"><img src="../img/found-frozen-coil.webp" width="1440" height="1080" alt="A cooling coil cased in ice." loading="lazy"></div></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <figcaption class="meta"><b>A cooling coil frozen solid.</b><span>Found</span><p>Ice like this usually means the air can't move or the charge is low. We find out which before we add anything.</p></figcaption></figure>
+        <div class="sp"></div>
+        <figure class="card small fade"><div class="iw"><div class="clip"><div class="img"><img src="../img/job-humidifier.webp" width="1056" height="792" alt="A whole-house humidifier mounted on foil-wrapped ductwork." loading="lazy"></div></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <figcaption class="meta"><b>A whole-house humidifier fitted to the ductwork.</b><span>Left behind</span></figcaption></figure>
+      </div>
+      <div class="crow">
+        <div class="sp"></div>
+        <figure class="card big fade"><div class="iw"><div class="clip"><div class="img"><img src="../img/job-attic-air-handler.webp" width="1440" height="1080" alt="A horizontal air handler sitting on a drain pan in an attic." loading="lazy"></div></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <figcaption class="meta"><b>An air handler set on its pan in an attic.</b><span>Left behind</span></figcaption></figure>
+        <div class="sp"></div>
+      </div>
+      <div class="crow">
+        <figure class="card small fade"><div class="iw"><div class="clip"><div class="img"><img src="../img/job-trane-condenser-spring.webp" width="1056" height="792" alt="A new condenser on a pad beside mulch and daffodils." loading="lazy"></div></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <figcaption class="meta"><b>A new condenser, level on its pad, wired and running.</b><span>Left behind</span></figcaption></figure>
+        <div class="sp"></div>
+        <figure class="card big fade"><div class="iw"><div class="clip"><div class="img"><img src="../img/found-clogged-filter.webp" width="1440" height="1080" alt="An air filter matted gray with dust." loading="lazy"></div></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <figcaption class="meta"><b>A filter left a season too long.</b><span>Found</span><p>A few dollars of filter is the cheapest repair in the house.</p></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="how">
+  <picture class="sky"><source media="(max-width:809.98px)" srcset="img/sky-tall.webp"><img src="img/sky-wide.webp" width="1600" height="1200" alt="" loading="lazy"></picture>
+  <div class="in">
+    <div class="head"><div><p class="label">What happens when you call</p><h2 class="h2 fx-w">Four things your neighbors say happen next.</h2></div><span class="sq" aria-hidden="true"></span></div>
+    <div class="steps">
+      <div><p class="label">/01</p><h3 class="fx-w">You get an answer.</h3><blockquote class="fade">“They returned our call right away and gave us an apt window of <span class="nb">10-12.”</span></blockquote><p class="who label fade">Alan Minor · Google, 2026</p></div>
+      <div><p class="label">/02</p><h3 class="fx-w">You know when they're coming.</h3><blockquote class="fade">“They texted to say on the way and very friendly upon arrival.”</blockquote><p class="who label fade">Alan Minor · Google, 2026</p></div>
+      <div><p class="label">/03</p><h3 class="fx-w">They find the real cause.</h3><blockquote class="fade">“Dan quickly determined it was a thermostat issue and the problem was solved with minimal cost.”</blockquote><p class="who label fade">Linda Kirk · Google, 2026</p></div>
+      <div><p class="label">/04</p><h3 class="fx-w">They check it held.</h3><blockquote class="fade">“They stayed in contact via text and answered all my follow up questions.”</blockquote><p class="who label fade">Katrina Haas · Google, 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="says" id="reviews">
+  <div class="in">
+    <div class="head"><p class="label">In their words</p><h2 class="h2 fx-w">Cold nights, hot weekends, and who showed up.</h2></div>
+    <div class="show fade">
+      <div class="pic" id="pics">
+        <div class="rp on"><div class="clip"><img src="../img/job-trane-condenser-garden.webp" width="1080" height="810" style="object-position:52% 50%" alt="A central-air condenser among shrubs beside a house." loading="lazy"></div><span class="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+        <div class="rp" aria-hidden="true"><div class="clip"><img class="zm" src="../img/scene-warm-room-2.webp" width="1600" height="900" style="object-position:100% 50%" alt="A radiator under a snowy window, a leather armchair beside it." loading="lazy"></div></div>
+        <div class="rp" aria-hidden="true"><div class="clip"><img src="../img/scene-water-heater-2.webp" width="1600" height="900" style="object-position:80% 50%" alt="A white water heater against a block wall in a basement." loading="lazy"></div></div>
+        <div class="rp" aria-hidden="true"><div class="clip"><img src="../img/scene-oil-tank.webp" width="1600" height="900" style="object-position:86% 50%" alt="A green oil tank on a pad against gray clapboard siding, snow on the ground." loading="lazy"></div></div>
+      </div>
+      <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Google reviews">
+        <div class="slides" id="slides">
+          <figure class="slide on"><p class="label">Central air</p><blockquote>“It's 4th of July weekend, this morning my house was 94 degrees. I called R&amp;E at 9:30 this morning, I expressed I had dogs and was worried. By 11 not 1 but 2 technicians were at my house. Within 30 minutes my central air was working again.”</blockquote><figcaption><b>Rhea Highsmith</b><span class="label">Google, 2026</span></figcaption></figure>
+          <figure class="slide" aria-hidden="true"><p class="label">No heat</p><blockquote>“We were dealing with another company that blew us off for 5 days … When they cancelled on us, we called R&amp;E Heating and Air Conditioning. What saviors! So impressed by them. Came out the same day and treated our problem with urgency.”</blockquote><figcaption><b>Damien White</b><span class="label">Google, 2026</span></figcaption></figure>
+          <figure class="slide" aria-hidden="true"><p class="label">Water heater</p><blockquote>“Matt and his crew came the same day I called and immediately identified that a new water heater was necessary. In two hours, I had a new water heater and it was running smoothly saving a potentially huge mess!”</blockquote><figcaption><b>Jason Hartley</b><span class="label">Google, 2024</span></figcaption></figure>
+          <figure class="slide" aria-hidden="true"><p class="label">Oil tank</p><blockquote>“We've used this company for years and have always had great service! We recently had our oil tank replaced and our burner serviced, and once again, they did a great job.”</blockquote><figcaption><b>Rachel Johnson</b><span class="label">Google, 2026</span></figcaption></figure>
+        </div>
+        <div class="ctl">
+          <p class="count" aria-live="polite"><span id="cur">01</span> / 04</p>
+          <div class="arrows">
+            <button type="button" id="prev" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" id="next" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="after">
+      <a class="ulink" href="https://www.google.com/search?q=R+%26+E+Heating+and+Air+Conditioning+LLC+Terryville+CT+reviews" target="_blank" rel="noopener noreferrer"><span>Read all the Google reviews</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <p class="label">HomeAdvisor: 4.6 from 80 reviews</p>
+    </div>
+  </div>
+</section>
+
+<section class="cost" id="cost">
+  <picture class="bg"><source media="(max-width:599.98px)" srcset="img/cost-phone.webp" width="780" height="1919"><source media="(max-width:999.98px)" srcset="img/cost-tablet.webp" width="1230" height="1598"><img src="img/cost-wide.webp" width="1371" height="762" alt="A stone basement with a small window, a white water heater and an oil boiler with copper piping." loading="lazy"></picture>
+  <div class="inner"><div class="col">
+    <p class="label">The bill</p>
+    <h2 class="h2 fx-w">What will it cost?</h2>
+    <p class="body fx-c">Every house and every system is different, so R&amp;E looks first and gives you the number before the work starts. The company lists free estimates. Here is how customers describe the bill.</p>
+    <div class="two">
+      <figure class="fade"><blockquote>“Pricing was fair and the service was first class.”</blockquote><figcaption class="label">Denise Smith · Google, 2025</figcaption></figure>
+      <figure class="fade"><blockquote>“The technicians are extremely knowledgeable and the pricing is very fair.”</blockquote><figcaption class="label">Tony · Google, 2025</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<section class="where" id="questions">
+  <div class="grid">
+    <div class="top"><p class="label">Where we work</p><h2 class="h2 fx-w">Based in Terryville.<br> Out to the towns around it.</h2></div>
+    <div class="side"><p class="body fx-c">Not sure you're in range? Call and ask. It takes a minute.</p><p class="ql label">Four questions</p></div>
+    <div class="faq" id="faq">
+      <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="a1" id="q1"><span>Do you come out at night or on weekends?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></h3><div class="a" id="a1" role="region" aria-labelledby="q1">R&amp;E lists 24-hour emergency service. Office hours are Monday to Friday, 8 AM to 6 PM. If it can't wait, call and say so.</div></div>
+      <div class="it"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span>Do you work on oil as well as gas?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></h3><div class="a" id="a2" role="region" aria-labelledby="q2" hidden>Yes. Oil and gas boilers and furnaces, oil burner service, and oil tank replacement.</div></div>
+      <div class="it"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span>Do you give estimates before the work?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></h3><div class="a" id="a3" role="region" aria-labelledby="q3" hidden>Yes. The company lists free estimates, and customers describe getting the quote first.</div></div>
+      <div class="it"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span>How can I pay?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></h3><div class="a" id="a4" role="region" aria-labelledby="q4" hidden>Cash, check, Visa, Mastercard, Discover or American Express.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="call">
+  <picture class="bg"><source media="(max-width:809.98px)" srcset="img/cta-phone.webp" width="780" height="1456"><img src="../img/scene-water-heater.webp" width="1600" height="900" alt="A new white water heater in the corner of a block-wall basement, sun falling across the wall." loading="lazy"></picture>
+  <div class="inner">
+    <h2 class="fx-w">House cold?<br> Call R&amp;E.</h2>
+    <div class="pair fade">
+      <a class="btn call" href="tel:+18609709050"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call (860) 970-9050</span></a>
+      <a class="btn book" href="book/"><span>Book a visit</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <div class="cols">
+      <div class="who">
+        <p class="nm"><span class="sq" aria-hidden="true"></span>R&amp;E Heating and Air Conditioning</p>
+        <a href="tel:+18609709050">(860) 970-9050</a>
+      </div>
+      <div class="fc">
+        <div><p>Address</p><p>8 Prospect St #D<br>Terryville, CT 06786</p></div>
+        <div><p>Office hours</p><p>Monday to Friday<br>8 AM to 6 PM</p></div>
+        <div><p>On this page</p><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#questions">Questions</a></div>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <p class="fit" id="fit2" aria-hidden="true"><span>R&amp;E Heating &amp; Air</span></p>
+    <div class="cols fine"><span>© 2026 R &amp; E Heating and Air Conditioning, LLC</span><span>Design preview for review. Not the company's live website.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var EASE='cubic-bezier(.44,0,.56,1)';
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  // ---------- split words; keep the last two words of a block together so no line ends on a lone word ----------
+  function split(el){
+    var words=[], frag=document.createDocumentFragment();
+    Array.prototype.slice.call(el.childNodes).forEach(function(n){
+      if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(' ')); } else { var s=document.createElement('span'); s.className='w'; s.textContent=t; frag.appendChild(s); words.push(s); } }); }
+      else if(n.nodeName==='BR'){ frag.appendChild(n); }
+      else { n.classList.add('w'); frag.appendChild(n); words.push(n); }
+    });
+    el.textContent=''; el.appendChild(frag);
+    var n=words.length;
+    if(n>3 && !el.classList.contains('svc')){ var a=words[n-2], b=words[n-1], mid=a.nextSibling;
+      if(mid && mid.nodeType===3 && mid.nextSibling===b && (a.textContent+b.textContent).length<=22){ var nb=document.createElement('span'); nb.className='nb'; el.insertBefore(nb,a); nb.appendChild(a); nb.appendChild(mid); nb.appendChild(b); } }
+    return words;
+  }
+  $$('.fx-w,.fx-c').forEach(function(el){ el._w=split(el); });
+
+  // ---------- fit-to-width name line ----------
+  function fit(el){ var s=el.firstElementChild, box=el.parentElement, cs=getComputedStyle(box); var target=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight); el.style.fontSize='100px'; var w=s.getBoundingClientRect().width; if(w>0) el.style.fontSize=(100*target/w*0.995).toFixed(2)+'px'; }
+  var fits=$$('.fit'); function fitAll(){ fits.forEach(fit); }
+  fitAll(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  var rw=innerWidth; addEventListener('resize',function(){ if(innerWidth!==rw){ rw=innerWidth; fitAll(); } });
+
+  // ---------- entrances: time-based once reached; run for everyone (also with Reduce Motion) ----------
+  function reveal(el,base){
+    if(el._done) return; el._done=1; base=base||0;
+    el.classList.remove('pre');
+    if(!el.animate) return;
+    if(el._w){ var c=el.classList.contains('fx-c'), m=el.hasAttribute('data-mount'), step=c?22:(m?45:80), dur=c?700:(m?650:1000);
+      el._w.forEach(function(w,i){ w.animate([{opacity:.001,transform:'translateY(.28em)'},{opacity:1,transform:'translateY(0)'}],{duration:dur,delay:base+i*step,easing:EASE,fill:'backwards'}); }); }
+    else el.animate([{opacity:.001},{opacity:1}],{duration:el.hasAttribute('data-mount')?700:1000,delay:base,easing:EASE,fill:'backwards'});
+  }
+  var pend=$$('.fx-w,.fx-c,.fade'), vh=function(){return innerHeight};
+  pend.forEach(function(el){ if(el.hasAttribute('data-mount')) return; var r=el.getBoundingClientRect(); if(r.top>vh()*0.98) el.classList.add('pre'); else el._done=1; });
+  // hero: the photo, the rating and both buttons are there from the first paint; the name and the words settle in within about a second
+  var mount=$$('[data-mount]'); mount.forEach(function(el){ el.classList.add('pre'); });
+  var started=false; function intro(){ if(started) return; started=true; fitAll(); mount.forEach(function(el){ reveal(el, el.classList.contains('fit')?0:120); }); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(intro); setTimeout(intro,500);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } }); },{threshold:0,rootMargin:'0px 0px -6% 0px'});
+    pend.forEach(function(el){ if(el.classList.contains('pre') && !el.hasAttribute('data-mount')) io.observe(el); });
+  } else pend.forEach(function(el){ reveal(el); });
+  // safety net: anything in view that has not started gets started
+  function sweep(){ $$('.pre').forEach(function(el){ var r=el.getBoundingClientRect(); if(r.bottom>0 && r.top<vh()) reveal(el); }); }
+  setTimeout(sweep,2500);
+
+  // ---------- scroll-linked: title fade behind the photo grid; hero drift fallback ----------
+  var pfSticky=$('#pfSticky'), row1=$('#row1'), heroBg=$('#heroBg'), hero=$('#top');
+  var cssDrift=window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  var tick=false, sweepT=0;
+  function frame(){ tick=false; var h=vh();
+    var r=row1.getBoundingClientRect(), first=row1.firstElementChild.getBoundingClientRect();
+    var p=Math.min(1,Math.max(0,(h-r.top)/Math.max(1,first.height)));
+    pfSticky.style.opacity=(1-p).toFixed(3);
+    if(!cssDrift){ var y=window.pageYOffset; if(y<hero.offsetHeight*1.2) heroBg.style.transform='translateY('+(y*0.2).toFixed(1)+'px)'; }
+  }
+  function onScroll(){ if(!tick){ tick=true; requestAnimationFrame(frame); } clearTimeout(sweepT); sweepT=setTimeout(sweep,400); }
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); frame();
+
+  // ---------- menu ----------
+  var burger=$('#burger'), root=document.documentElement;
+  function menu(open){ root.classList.toggle('open',open); burger.setAttribute('aria-expanded',open?'true':'false'); burger.setAttribute('aria-label',open?'Close menu':'Menu'); }
+  burger.addEventListener('click',function(){ menu(!root.classList.contains('open')); });
+  $$('#sheet a').forEach(function(a){ a.addEventListener('click',function(){ menu(false); }); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape') menu(false); });
+
+  // ---------- reviews: one stage, four quotes, each with its own picture (the picture cross-fades with the words) ----------
+  var slides=$$('#slides .slide'), pics=$$('#pics .rp'), cur=0, curEl=$('#cur'), stage=$('#stage');
+  function go(n,dir){ n=(n+slides.length)%slides.length; if(n===cur) return; var a=slides[cur], b=slides[n], pa=pics[cur], pb=pics[n]; cur=n;
+    pa.classList.remove('on'); pa.setAttribute('aria-hidden','true'); pb.classList.add('on'); pb.removeAttribute('aria-hidden');
+    if(pb.animate){ pa.animate([{opacity:1},{opacity:1}],{duration:700}); var f=pa.querySelector('.fr'); if(f) f.animate([{opacity:1},{opacity:0}],{duration:500,easing:EASE});
+      pb.animate([{opacity:0},{opacity:1}],{duration:700,easing:EASE}); }
+    a.classList.remove('on'); a.setAttribute('aria-hidden','true'); b.classList.add('on'); b.removeAttribute('aria-hidden');
+    curEl.textContent=(n<9?'0':'')+(n+1);
+    if(b.animate){ var dx=(dir||1)*24;
+      a.animate([{opacity:1,transform:'translateX(0)',visibility:'visible'},{opacity:0,transform:'translateX('+(-dx)+'px)',visibility:'visible'}],{duration:280,easing:EASE});
+      b.animate([{opacity:0,transform:'translateX('+dx+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:600,delay:280,easing:EASE,fill:'backwards'}); } }
+  $('#next').addEventListener('click',function(){ go(cur+1,1); }); $('#prev').addEventListener('click',function(){ go(cur-1,-1); });
+  var tx=0,ty=0,tt=0; stage.addEventListener('touchstart',function(e){ var t=e.touches[0]; tx=t.clientX; ty=t.clientY; tt=1; },{passive:true});
+  stage.addEventListener('touchend',function(e){ if(!tt) return; tt=0; var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty; if(Math.abs(dx)>44 && Math.abs(dx)>Math.abs(dy)*1.4) go(cur+(dx<0?1:-1),dx<0?1:-1); },{passive:true});
+
+  // ---------- questions ----------
+  $$('#faq button').forEach(function(b){ b.addEventListener('click',function(){ var open=b.getAttribute('aria-expanded')==='true', a=document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded',open?'false':'true'); a.hidden=open;
+    if(!open && a.animate) a.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing:EASE}); }); });
+
+  // ---------- viewfinder cursor (mouse only; stops when the mouse rests) ----------
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var c=$('#cursor'), mx=-100,my=-100,cx=-100,cy=-100, run=false;
+    function step(){ cx+=(mx-cx)*.25; cy+=(my-cy)*.25; c.style.transform='translate('+(cx-12).toFixed(1)+'px,'+(cy-12).toFixed(1)+'px)'; if(Math.abs(mx-cx)>.3||Math.abs(my-cy)>.3) requestAnimationFrame(step); else run=false; }
+    addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; c.classList.toggle('hide',!!(e.target.closest && e.target.closest('.card,.btn,.ctl button'))); if(!run){ run=true; requestAnimationFrame(step); } },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
